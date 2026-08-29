@@ -10,12 +10,12 @@
 .target sm_52
 .address_size 64
 
-	// .globl	_Z6vecAddPfS_S_
+	// .globl	vecAdd2
 
-.visible .entry _Z6vecAddPfS_S_(
-	.param .u64 _Z6vecAddPfS_S__param_0,
-	.param .u64 _Z6vecAddPfS_S__param_1,
-	.param .u64 _Z6vecAddPfS_S__param_2
+.visible .entry vecAdd2(
+	.param .u64 vecAdd2_param_0,
+	.param .u64 vecAdd2_param_1,
+	.param .u64 vecAdd2_param_2
 )
 {
 	.reg .f32 	%f<5>;
@@ -23,9 +23,9 @@
 	.reg .b64 	%rd<11>;
 
 
-	ld.param.u64 	%rd1, [_Z6vecAddPfS_S__param_0];
-	ld.param.u64 	%rd2, [_Z6vecAddPfS_S__param_1];
-	ld.param.u64 	%rd3, [_Z6vecAddPfS_S__param_2];
+	ld.param.u64 	%rd1, [vecAdd2_param_0];
+	ld.param.u64 	%rd2, [vecAdd2_param_1];
+	ld.param.u64 	%rd3, [vecAdd2_param_2];
 	cvta.to.global.u64 	%rd4, %rd3;
 	cvta.to.global.u64 	%rd5, %rd2;
 	cvta.to.global.u64 	%rd6, %rd1;

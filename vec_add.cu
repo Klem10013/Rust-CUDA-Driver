@@ -1,6 +1,8 @@
-__global__ void vecAdd(float* A, float* B, float* C)
+extern "C" __global__ void vecAdd2(float* A, float* B, float* C, size_t vec_size)
 {
      // calculate which element this thread is responsible for computing
      int workIndex = threadIdx.x + blockDim.x * blockIdx.x;
-     C[workIndex] = (A[workIndex] + B[workIndex]) * 2;
+     if workIndex < vec_size{
+        C[workIndex] = (A[workIndex] + B[workIndex]) * 2;
+     } 
 }

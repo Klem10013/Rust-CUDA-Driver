@@ -15,33 +15,84 @@
 .visible .entry vecAdd2(
 	.param .u64 vecAdd2_param_0,
 	.param .u64 vecAdd2_param_1,
-	.param .u64 vecAdd2_param_2
+	.param .u64 vecAdd2_param_2,
+	.param .u64 vecAdd2_param_3
 )
 {
-	.reg .f32 	%f<5>;
-	.reg .b32 	%r<5>;
-	.reg .b64 	%rd<11>;
+	.reg .pred 	%p<3>;
+	.reg .f32 	%f<33>;
+	.reg .b32 	%r<9>;
+	.reg .b64 	%rd<13>;
 
 
-	ld.param.u64 	%rd1, [vecAdd2_param_0];
-	ld.param.u64 	%rd2, [vecAdd2_param_1];
-	ld.param.u64 	%rd3, [vecAdd2_param_2];
-	cvta.to.global.u64 	%rd4, %rd3;
-	cvta.to.global.u64 	%rd5, %rd2;
-	cvta.to.global.u64 	%rd6, %rd1;
-	mov.u32 	%r1, %tid.x;
-	mov.u32 	%r2, %ntid.x;
-	mov.u32 	%r3, %ctaid.x;
-	mad.lo.s32 	%r4, %r2, %r3, %r1;
-	mul.wide.s32 	%rd7, %r4, 4;
-	add.s64 	%rd8, %rd6, %rd7;
-	ld.global.f32 	%f1, [%rd8];
-	add.s64 	%rd9, %rd5, %rd7;
-	ld.global.f32 	%f2, [%rd9];
+	ld.param.u64 	%rd6, [vecAdd2_param_0];
+	ld.param.u64 	%rd7, [vecAdd2_param_1];
+	ld.param.u64 	%rd8, [vecAdd2_param_2];
+	ld.param.u64 	%rd5, [vecAdd2_param_3];
+	cvta.to.global.u64 	%rd9, %rd8;
+	mov.u32 	%r4, %ctaid.x;
+	mov.u32 	%r5, %ntid.x;
+	mov.u32 	%r6, %tid.x;
+	mad.lo.s32 	%r7, %r5, %r4, %r6;
+	cvt.s64.s32 	%rd1, %r7;
+	cvta.to.global.u64 	%rd10, %rd6;
+	mul.wide.s32 	%rd11, %r7, 4;
+	add.s64 	%rd2, %rd10, %rd11;
+	cvta.to.global.u64 	%rd12, %rd7;
+	add.s64 	%rd3, %rd12, %rd11;
+	add.s64 	%rd4, %rd9, %rd11;
+	mov.u32 	%r8, 0;
+
+$L__BB0_1:
+	setp.ge.u64 	%p1, %rd1, %rd5;
+	@%p1 bra 	$L__BB0_3;
+
+	ld.global.f32 	%f1, [%rd2];
+	ld.global.f32 	%f2, [%rd3];
 	add.f32 	%f3, %f1, %f2;
 	add.f32 	%f4, %f3, %f3;
-	add.s64 	%rd10, %rd4, %rd7;
-	st.global.f32 	[%rd10], %f4;
+	st.global.f32 	[%rd4], %f4;
+	ld.global.f32 	%f5, [%rd3];
+	ld.global.f32 	%f6, [%rd2];
+	add.f32 	%f7, %f6, %f5;
+	add.f32 	%f8, %f7, %f7;
+	st.global.f32 	[%rd4], %f8;
+	ld.global.f32 	%f9, [%rd3];
+	ld.global.f32 	%f10, [%rd2];
+	add.f32 	%f11, %f10, %f9;
+	add.f32 	%f12, %f11, %f11;
+	st.global.f32 	[%rd4], %f12;
+	ld.global.f32 	%f13, [%rd3];
+	ld.global.f32 	%f14, [%rd2];
+	add.f32 	%f15, %f14, %f13;
+	add.f32 	%f16, %f15, %f15;
+	st.global.f32 	[%rd4], %f16;
+	ld.global.f32 	%f17, [%rd3];
+	ld.global.f32 	%f18, [%rd2];
+	add.f32 	%f19, %f18, %f17;
+	add.f32 	%f20, %f19, %f19;
+	st.global.f32 	[%rd4], %f20;
+	ld.global.f32 	%f21, [%rd3];
+	ld.global.f32 	%f22, [%rd2];
+	add.f32 	%f23, %f22, %f21;
+	add.f32 	%f24, %f23, %f23;
+	st.global.f32 	[%rd4], %f24;
+	ld.global.f32 	%f25, [%rd3];
+	ld.global.f32 	%f26, [%rd2];
+	add.f32 	%f27, %f26, %f25;
+	add.f32 	%f28, %f27, %f27;
+	st.global.f32 	[%rd4], %f28;
+	ld.global.f32 	%f29, [%rd3];
+	ld.global.f32 	%f30, [%rd2];
+	add.f32 	%f31, %f30, %f29;
+	add.f32 	%f32, %f31, %f31;
+	st.global.f32 	[%rd4], %f32;
+
+$L__BB0_3:
+	add.s32 	%r8, %r8, 8;
+	setp.ne.s32 	%p2, %r8, 1000;
+	@%p2 bra 	$L__BB0_1;
+
 	ret;
 
 }
